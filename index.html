@@ -1,151 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Luke’s Political Alignment</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #e6f0ff, #ffffff);
-      height: 100vh;
-      margin: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .container {
-      text-align: center;
-      position: relative;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 40px;
-    }
-
-    button {
-      font-size: 1.2rem;
-      padding: 15px 30px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      position: absolute;
-      transition: transform 0.2s ease;
-    }
-
-    #democrat {
-      background-color: #2e6ef7;
-      color: white;
-      left: -120px;
-    }
-
-    #republican {
-      background-color: #e63946;
-      color: white;
-      left: 120px;
-    }
-
-    /* Celebration overlay */
-    .celebration {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle, #2e6ef7, #0a1e4a);
-      color: white;
-      z-index: 10;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      animation: fadeIn 0.8s ease forwards;
-    }
-
-    .celebration h2 {
-      font-size: 3rem;
-      margin-bottom: 20px;
-    }
-
-    .donkey {
-      font-size: 6rem;
-      animation: bounce 1s infinite;
-    }
-
-    .confetti {
-      position: absolute;
-      width: 8px;
-      height: 14px;
-      background: #2e6ef7;
-      animation: fall 3s linear infinite;
-    }
-
-    @keyframes fall {
-      from {
-        transform: translateY(-10vh) rotate(0deg);
-        opacity: 1;
-      }
-      to {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Luke’s Question</title>
+<style>
+  body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+  }
+  .wrap{text-align:center; position:relative;}
+  h1{margin-bottom:40px;}
+  button{
+    font-size:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:10px;
+    color:#fff;
+    cursor:pointer;
+    position:absolute;
+  }
+  #dem{background:#2e6ef7; left:-140px;}
+  #rep{background:#e63946; left:140px;}
+  #party{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    padding-top:40px;
+  }
+  #party img{height:220px; margin:15px;}
+  .confetti{
+    position:fixed;
+    width:8px;
+    height:14px;
+    background:#2e6ef7;
+    animation:fall 3s linear infinite;
+  }
+  @keyframes fall{
+    from{top:-10vh; transform:rotate(0deg);}
+    to{top:110vh; transform:rotate(360deg);}
+  }
+</style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>Is Luke a Republican or a Democrat?</h1>
-    <button id="democrat">Democrat</button>
-    <button id="republican">Republican</button>
-  </div>
+<div class="wrap">
+  <h1>Luke are you a Democrat or Republican?</h1>
+  <button id="dem">Democrat</button>
+  <button id="rep">Republican</button>
+</div>
 
-  <div class="celebration" id="celebration">
-    <h2>🎉 DEMOCRAT ENERGY 🎉</h2>
-    <div class="donkey">🐴</div>
-    <p>Blue wave activated</p>
-  </div>
+<div id="party">
+  <h1>🎉 DEMOCRAT MODE ACTIVATED 🎉</h1>
+  <div>🐴</div>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Democratic_Party_Donkey.png">
+  <br>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg">
+</div>
 
-  <script>
-    const republicanBtn = document.getElementById("republican");
-    const democratBtn = document.getElementById("democrat");
-    const celebration = document.getElementById("celebration");
+<script>
+const rep=document.getElementById("rep");
+const dem=document.getElementById("dem");
+const party=document.getElementById("party");
 
-    function moveButton() {
-      const x = Math.random() * (window.innerWidth - 150);
-      const y = Math.random() * (window.innerHeight - 100);
-      republicanBtn.style.left = `${x}px`;
-      republicanBtn.style.top = `${y}px`;
-    }
+rep.onclick=()=>rep.style.cssText+=
+`left:${Math.random()*80}vw;top:${Math.random()*80}vh;`;
 
-    republicanBtn.addEventListener("mouseover", moveButton);
-    republicanBtn.addEventListener("click", moveButton);
-
-    democratBtn.addEventListener("click", () => {
-      celebration.style.display = "flex";
-      spawnConfetti();
-    });
-
-    function spawnConfetti() {
-      for (let i = 0; i < 120; i++) {
-        const confetti = document.createElement("div");
-        confetti.classList.add("confetti");
-        confetti.style.left = Math.random() * 100 + "vw";
-        confetti.style.animationDelay = Math.random() * 3 + "s";
-        confetti.style.background = Math.random() > 0.5 ? "#2e6ef7" : "#ffffff";
-        document.body.appendChild(confetti);
-      }
-    }
-  </script>
+dem.onclick=()=>{
+  party.style.display="block";
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(c);
+  }
+};
+</script>
 
 </body>
 </html>
